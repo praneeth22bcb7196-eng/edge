@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Grid Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+text-align:center;
+}
+
+h1{
+color:#2c3e50;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:30px;
+margin:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+width:200px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.graph{
+width:70%;
+margin:auto;
+margin-top:30px;
+}
+
+table{
+margin:auto;
+margin-top:40px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>⚡ Smart Grid Load Prediction Dashboard</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Load</h3>
+<p>{{ total }}</p>
+</div>
+
+<div class="card">
+<h3>Peak Load</h3>
+<p>{{ peak }}</p>
+</div>
+
+<div class="card">
+<h3>Average Load</h3>
+<p>{{ avg }}</p>
+</div>
+
+</div>
+
+<div class="graph">
+
+<h2>Monthly Load Prediction</h2>
+
+<canvas id="lineChart"></canvas>
+
+</div>
+
+<div class="graph">
+
+<h2>Monthly Distribution</h2>
+
+<canvas id="barChart"></canvas>
+
+</div>
+
+<script>
+
+var months = {{ months | tojson }};
+var predictions = {{ predictions | tojson }};
+
+var ctx1 = document.getElementById('lineChart');
+
+new Chart(ctx1, {
+
+type: 'line',
+
+data: {
+
+labels: months,
+
+datasets: [{
+label: 'Predicted Load',
+data: predictions,
+borderColor: 'blue',
+fill:false
+}]
+
+}
+
+});
+
+var ctx2 = document.getElementById('barChart');
+
+new Chart(ctx2, {
+
+type: 'bar',
+
+data: {
+
+labels: months,
+
+datasets: [{
+label: 'Monthly Load',
+data: predictions,
+backgroundColor: 'orange'
+}]
+
+}
+
+});
+
+</script>
+
+<h2>Prediction Table</h2>
+
+<table>
+
+<tr>
+<th>Month</th>
+<th>Predicted Load</th>
+</tr>
+
+{% for m,p in table %}
+
+<tr>
+<td>{{m}}</td>
+<td>{{p}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>
